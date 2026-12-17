@@ -1,10 +1,12 @@
 
-import { NextRequest, NextResponse } from "next/server";
+import { connection, NextRequest, NextResponse } from "next/server";
 
 import { getAdminUser } from "@/lib/providers/admin";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export async function GET(request: NextRequest) {
+  await connection();
+
   try {
     const admin = await getAdminUser();
 
@@ -16,6 +18,36 @@ export async function GET(request: NextRequest) {
     }
 
     const type = request.nextUrl.searchParams.get("type");
+
+    if (type === "sources") {
+      const { data, error } = await supabaseAdmin
+        .from("catalog_sources")
+        .select(`
+          id,
+          provider_key,
+          display_name,
+          website_url,
+          api_url,
+          terms_url,
+          metadata_permission,
+          cover_permission,
+          chapter_permission,
+          ads_permission,
+          attribution_text,
+          enabled,
+          last_checked_at
+        `)
+        .order("display_name", { ascending: true });
+
+      if (error) {
+        console.error("Catalog sources query failed:", error);
+        throw error;
+      }
+
+      return NextResponse.json({
+        sources: data ?? [],
+      });
+    }
 
     if (type === "comics") {
       const { data, error } = await supabaseAdmin

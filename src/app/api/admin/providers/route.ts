@@ -9,6 +9,19 @@ import {
 } from "@/lib/providers/service";
 import type { ProviderKind } from "@/lib/providers/types";
 
+type RegisterProviderBody = {
+  key?: unknown;
+  displayName?: unknown;
+  kind?: unknown;
+  baseUrl?: unknown;
+  termsUrl?: unknown;
+};
+
+type UpdateProviderBody = {
+  providerId?: unknown;
+  enabled?: unknown;
+};
+
 const allowedKinds: ProviderKind[] = [
   "publisher_api",
   "creator",
@@ -16,6 +29,10 @@ const allowedKinds: ProviderKind[] = [
   "manual_upload",
   "other",
 ];
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
 
 function validOptionalUrl(value: unknown): value is string | undefined {
   if (value === undefined || value === "") return true;
@@ -72,15 +89,16 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
+    const rawBody: unknown = await request.json();
 
-    if (!body || typeof body !== "object" || Array.isArray(body)) {
+    if (!isObject(rawBody)) {
       return NextResponse.json(
         { error: "Invalid request body." },
         { status: 400 }
       );
     }
 
+    const body = rawBody as RegisterProviderBody;
     const { key, displayName, kind, baseUrl, termsUrl } = body;
 
     if (
@@ -104,17 +122,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!allowedKinds.includes(kind)) {
+    if (
+      typeof kind !== "string" ||
+      !allowedKinds.includes(kind as ProviderKind)
+    ) {
       return NextResponse.json(
         { error: "Invalid provider type." },
         { status: 400 }
       );
     }
 
-    if (
-      !validOptionalUrl(baseUrl) ||
-      !validOptionalUrl(termsUrl)
-    ) {
+    if (!validOptionalUrl(baseUrl) || !validOptionalUrl(termsUrl)) {
       return NextResponse.json(
         { error: "Provider URLs must be valid HTTPS URLs." },
         { status: 400 }
@@ -124,7 +142,7 @@ export async function POST(request: NextRequest) {
     const provider = await registerContentProvider({
       key: key.trim(),
       displayName: displayName.trim(),
-      kind,
+      kind: kind as ProviderKind,
       baseUrl: baseUrl || undefined,
       termsUrl: termsUrl || undefined,
     });
@@ -171,15 +189,16 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    const body = await request.json();
+    const rawBody: unknown = await request.json();
 
-    if (!body || typeof body !== "object" || Array.isArray(body)) {
+    if (!isObject(rawBody)) {
       return NextResponse.json(
         { error: "Invalid request body." },
         { status: 400 }
       );
     }
 
+    const body = rawBody as UpdateProviderBody;
     const { providerId, enabled } = body;
 
     if (
@@ -201,7 +220,6 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    // The service currently returns void, so don't expect a provider object.
     await setProviderEnabled(providerId, enabled);
 
     return NextResponse.json({

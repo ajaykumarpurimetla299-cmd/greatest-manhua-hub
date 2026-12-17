@@ -809,3 +809,112 @@
     gap: 15px;
   }
 }
+
+/* ===== LIVE LATEST CHAPTER RELEASES ===== */
+.latest-page > h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
+
+.release-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.release-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid #252c3a;
+  border-radius: 10px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.release-card:hover {
+  background: var(--surface-light);
+  border-color: #51416f;
+}
+
+.release-info {
+  min-width: 0;
+}
+
+.release-comic-title {
+  display: inline-block;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.release-comic-title:hover {
+  color: var(--accent);
+}
+
+.release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.release-read-button {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  color: #100d19;
+  background: var(--accent);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.release-read-button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .release-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .release-read-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ===== REAL COMIC COVER IMAGES ===== */
+.comic-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.comic-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.comic-cover .comic-tag,
+.comic-cover .cover-title,
+.comic-cover .cover-subtitle,
+.comic-cover .cover-decoration {
+  position: relative;
+  z-index: 1;
+}
+

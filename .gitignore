@@ -45,3 +45,9 @@ next-env.d.ts
 # Local backup files
 *.backup
 *.bak
+/dist/
+.vinext/
+.cloudflare/
+
+# Cloudflare local secrets
+.dev.vars

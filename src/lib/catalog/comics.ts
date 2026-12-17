@@ -27,6 +27,7 @@ export async function getPublishedComics(): Promise<Comic[]> {
       author,
       status,
       content_source,
+      mangadex_id,
       created_at,
       comic_genres (
         genres (
@@ -51,17 +52,20 @@ export async function getPublishedComics(): Promise<Comic[]> {
       .map((item: any) => item.genres?.name)
       .filter(Boolean),
     author: comic.author || "Unknown",
-    status: comic.status === "completed"
-      ? "Completed"
-      : comic.status === "hiatus"
-        ? "Hiatus"
-        : "Ongoing",
+    status:
+      comic.status === "completed"
+        ? "Completed"
+        : comic.status === "hiatus"
+          ? "Hiatus"
+          : "Ongoing",
     description: comic.description || "",
     chapters: comic.chapters?.[0]?.count ?? 0,
     coverClass: coverClasses[index % coverClasses.length],
+    coverUrl: comic.cover_url || null,
     latestUpdated: comic.created_at
       ? new Date(comic.created_at).toLocaleDateString("en-IN")
       : "Recently added",
     contentSource: comic.content_source,
+    mangadexId: comic.mangadex_id || null,
   }));
 }

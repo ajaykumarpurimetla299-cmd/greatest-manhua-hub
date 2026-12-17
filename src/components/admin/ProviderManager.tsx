@@ -15,6 +15,23 @@ type Provider = {
   created_at: string;
 };
 
+type ProvidersResponse = {
+  providers?: Provider[];
+  error?: string;
+};
+
+type ProviderActionResponse = {
+  error?: string;
+  message?: string;
+  provider?: {
+    id: string;
+    key?: string;
+    displayName?: string;
+    kind?: string;
+    enabled: boolean;
+  };
+};
+
 const providerTypes = [
   { value: "publisher_api", label: "Publisher API" },
   { value: "creator", label: "Independent creator" },
@@ -46,7 +63,7 @@ export default function ProviderManager() {
         cache: "no-store",
       });
 
-      const result = await response.json();
+      const result = (await response.json()) as ProvidersResponse;
 
       if (!response.ok) {
         throw new Error(result.error || "Unable to load providers.");
@@ -88,7 +105,7 @@ export default function ProviderManager() {
         }),
       });
 
-      const result = await response.json();
+      const result = (await response.json()) as ProviderActionResponse;
 
       if (!response.ok) {
         throw new Error(result.error || "Provider registration failed.");
@@ -142,7 +159,7 @@ export default function ProviderManager() {
         }),
       });
 
-      const result = await response.json();
+      const result = (await response.json()) as ProviderActionResponse;
 
       if (!response.ok) {
         throw new Error(
@@ -378,9 +395,7 @@ export default function ProviderManager() {
                         <button
                           type="button"
                           onClick={() => void handleToggleProvider(provider)}
-                          disabled={
-                            updatingId !== null || loading
-                          }
+                          disabled={updatingId !== null || loading}
                           className={`rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 ${
                             provider.is_enabled
                               ? "border border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20"

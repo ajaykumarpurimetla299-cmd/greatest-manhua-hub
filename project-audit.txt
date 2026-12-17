@@ -1,0 +1,2976 @@
+
+
+========== src\app\page.tsx ==========
+
+
+import { connection } from "next/server";
+import { getPublishedComics } from "@/lib/catalog/comics";
+import HomeCatalog from "@/components/comic/HomeCatalog";
+
+export const instant = false;
+
+function HomeAdPlaceholder() {
+  return (
+    <div
+      className="home-ad-slot"
+      role="complementary"
+      aria-label="Advertisement placeholder"
+    >
+      <span>ADVERTISEMENT</span>
+      <strong>Homepage banner</strong>
+      <small>Advertisement space reserved</small>
+    </div>
+  );
+}
+
+export default async function Home() {
+  await connection();
+
+  const comics = await getPublishedComics();
+
+  const genres = Array.from(
+    new Set(comics.flatMap((comic) => comic.genre))
+  ).sort();
+
+  return (
+    <main>
+      <section className="hero">
+        <div className="hero-content">
+          <div className="eyebrow">
+            ✦ YOUR NEXT OBSESSION STARTS HERE
+          </div>
+
+          <h1>
+            ENTER A WORLD
+            <br />
+            BEYOND <span>IMAGINATION.</span>
+          </h1>
+
+          <p>
+            Discover incredible manhua, manhwa and manga.
+            Explore new worlds, legendary heroes and unforgettable stories.
+          </p>
+
+          <div className="hero-actions">
+            <a href="#catalog" className="primary-button">
+              Explore Library →
+            </a>
+
+            <a href="/latest" className="secondary-button">
+              Latest updates
+            </a>
+          </div>
+
+          <div className="hero-stats">
+            <div>
+              <strong>Discover</strong>
+              <span>Stories by genre</span>
+            </div>
+
+            <div>
+              <strong>Anytime</strong>
+              <span>Track new chapters</span>
+            </div>
+
+            <div>
+              <strong>Your way</strong>
+              <span>Two reader modes</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-art">
+          <div className="hero-orbit orbit-one" />
+          <div className="hero-orbit orbit-two" />
+          <div className="hero-symbol">龍</div>
+
+          <div className="hero-caption">
+            <span>THE WORLD IS YOURS</span>
+            <strong>READ. DISCOVER. REPEAT.</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="feature-strip">
+        <div>
+          <span>✦</span>
+          <strong>Discover</strong>
+          <small>Explore stories by genre</small>
+        </div>
+
+        <div>
+          <span>◉</span>
+          <strong>Latest updates</strong>
+          <small>Follow new chapters</small>
+        </div>
+
+        <div>
+          <span>◤</span>
+          <strong>Flexible reading</strong>
+          <small>Scroll or page by page</small>
+        </div>
+
+        <div>
+          <span>♡</span>
+          <strong>Your library</strong>
+          <small>Build your reading list</small>
+        </div>
+      </section>
+
+      <HomeAdPlaceholder />
+
+      <HomeCatalog items={comics} genres={genres} />
+
+      <section className="updates-section">
+        <div>
+          <div className="eyebrow">NEVER MISS A CHAPTER</div>
+
+          <h2>
+            Stories keep moving.
+            <br />
+            <span>Stay up to date.</span>
+          </h2>
+
+          <p>
+            Follow your favorite series and discover new releases
+            as authorized sources become available.
+          </p>
+        </div>
+
+        <a href="/latest" className="primary-button">
+          Browse latest →
+        </a>
+      </section>
+    </main>
+  );
+}
+
+
+
+========== src\app\globals.css ==========
+
+@import "tailwindcss";
+:root{--background:#090b10;--surface:#11151e;--surface-light:#181e2a;--text:#f4f5fa;--muted:#929bad;--accent:#a78bfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--background);color:var(--text);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}
+.navbar{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090b10ee;border-bottom:1px solid #202531;position:sticky;top:0;z-index:10;backdrop-filter:blur(15px)}
+.brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;letter-spacing:1px}.brand>span:last-child{color:var(--accent)}.brand-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#6d4cbd);color:white;font-size:20px}
+.nav-links{display:flex;gap:25px}.nav-links a{color:#aeb6c5;font-size:13px}.nav-links a:hover{color:white}.nav-button,.primary-button{background:#a78bfa;color:#100d19;padding:12px 18px;border-radius:8px;font-size:13px;font-weight:800}
+.hero{min-height:520px;padding:75px 9%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 80% 50%,#30204c 0%,transparent 42%),linear-gradient(110deg,#10121c,#0b0d14)}
+.hero-content{max-width:650px;position:relative;z-index:2}.eyebrow{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(39px,5.3vw,70px);line-height:1.08;letter-spacing:-3px;margin:22px 0;font-weight:950}.hero h1 span,.section-heading h2 span,.updates-section h2 span{color:var(--accent)}
+.hero-content>p,.section-heading p,.updates-section p{color:var(--muted);line-height:1.8;font-size:14px;max-width:480px}.hero-actions{display:flex;gap:14px;margin-top:28px}.primary-button{display:inline-flex;gap:15px;align-items:center}.secondary-button{border:1px solid #343a4a;padding:12px 19px;border-radius:8px;font-size:13px;color:#d3d8e3}
+.hero-stats{display:flex;gap:38px;margin-top:45px}.hero-stats div{display:flex;flex-direction:column;gap:5px}.hero-stats strong{font-size:17px}.hero-stats span{color:var(--muted);font-size:10px}
+.hero-art{height:340px;position:relative;display:grid;place-items:center}.hero-orbit{position:absolute;border:1px solid #b894ff4d;border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:300px;height:300px}.orbit-two{width:230px;height:350px;transform:rotate(35deg)}.hero-symbol{font-size:190px;color:#c4a7ff;text-shadow:0 0 80px #8c56ff}.hero-caption{position:absolute;bottom:0;display:flex;flex-direction:column;gap:7px;text-align:center}.hero-caption span{font-size:9px;letter-spacing:4px;color:#c4a7ff}.hero-caption strong{font-size:12px;letter-spacing:2px}
+.feature-strip{padding:25px 9%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-block:1px solid #202531;background:#0d1017}.feature-strip div{display:grid;grid-template-columns:35px 1fr;align-items:center}.feature-strip div>span{grid-row:span 2;color:var(--accent);font-size:23px}.feature-strip strong{font-size:12px}.feature-strip small{color:var(--muted);font-size:10px;margin-top:4px}
+.catalog-section{padding:75px 9%;min-height:65vh}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:25px}.section-heading h2,.updates-section h2{font-size:36px;margin:12px 0 7px;letter-spacing:-1px}.section-heading p{margin:0}.search-box{display:flex;align-items:center;gap:10px;padding:0 15px;width:270px;height:44px;background:var(--surface);border:1px solid #2a3040;border-radius:8px}.search-box>span{font-size:22px;color:var(--muted)}.search-box input{min-width:0;width:100%;outline:none;border:0;background:transparent;color:white;font-size:12px}
+.genre-list{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}.genre{border:1px solid #292f3c;background:#121620;color:#aab2c1;padding:9px 17px;border-radius:30px;font-size:11px;cursor:pointer}.genre:hover,.genre.active{background:#a78bfa;color:#100d19;border-color:#a78bfa}
+.comic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 18px}.comic-card{min-width:0}.comic-cover{height:245px;border-radius:9px;position:relative;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:end;box-shadow:inset 0 -90px 70px #0009;transition:transform .25s}.comic-card:hover .comic-cover{transform:translateY(-5px)}
+.cover-one{background:radial-gradient(circle at 50% 30%,#ed9a54,#742b35 55%,#1b1524)}.cover-two{background:radial-gradient(circle at 55% 25%,#8d9ee0,#34336b 50%,#141329)}.cover-three{background:radial-gradient(circle at 50% 30%,#f4c47a,#9b572c 52%,#24191c)}.cover-four{background:radial-gradient(circle at 50% 30%,#80c4a4,#236d68 55%,#101f2c)}.cover-five{background:radial-gradient(circle at 50% 30%,#ef6868,#8d253c 55%,#241426)}.cover-six{background:radial-gradient(circle at 50% 30%,#f4a8c8,#9a5c9b 55%,#29203e)}.cover-seven{background:radial-gradient(circle at 50% 30%,#8f8bf3,#4c3d91 55%,#17172c)}.cover-eight{background:radial-gradient(circle at 50% 30%,#d4a26b,#77512d 55%,#1d202a)}
+.comic-tag{position:absolute;top:12px;left:12px;background:#090b10b8;border:1px solid #ffffff40;padding:5px 8px;border-radius:4px;font-size:8px;letter-spacing:1px}.cover-decoration{position:absolute;top:30px;right:25px;font-size:95px;color:#ffffff45}.cover-title{font-size:24px;line-height:1.05;font-weight:950;text-shadow:0 3px 8px #000}.cover-subtitle{font-size:7px;letter-spacing:2px;margin-top:9px;color:#ffffffb5}
+.comic-info{padding:13px 2px}.comic-category{color:var(--accent);font-size:9px;text-transform:uppercase;letter-spacing:1px}.comic-info h3{font-size:14px;margin:7px 0 12px}.comic-meta{display:flex;justify-content:space-between;gap:5px;color:var(--muted);font-size:10px}.status{color:#75d5a5}.status i{display:inline-block;width:6px;height:6px;background:#75d5a5;border-radius:50%;margin-right:4px}.empty-state{color:var(--muted);padding:30px 0}
+.updates-section{margin:0 9% 75px;padding:42px;border:1px solid #39304d;border-radius:14px;background:radial-gradient(ellipse at 90% 50%,#392456,#15121f 65%);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footer{border-top:1px solid #202531;padding:32px 9%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer p,.footer small,.muted-text{color:var(--muted);font-size:11px}
+.detail-page{min-height:100vh;padding:35px 9% 80px}.detail-breadcrumb{color:var(--muted);font-size:12px;margin-bottom:35px}.detail-breadcrumb a{color:var(--accent)}.detail-hero{display:grid;grid-template-columns:260px 1fr;gap:45px;align-items:center}.detail-cover{min-height:370px;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;box-shadow:inset 0 -150px 100px #0009}.detail-cover-decoration{position:absolute;top:45px;right:25px;font-size:120px;color:#ffffff50}.detail-cover h2{font-size:34px;line-height:1.1;position:relative;text-shadow:0 3px 10px #000}.detail-cover small{font-size:8px;letter-spacing:2px;position:relative}.detail-info h1{font-size:clamp(32px,4vw,48px);margin:14px 0}.detail-genres{color:var(--accent);font-size:13px}.detail-meta{display:flex;flex-wrap:wrap;gap:35px;margin:30px 0}.detail-meta div{display:flex;flex-direction:column;gap:8px}.detail-meta span{font-size:11px;color:var(--muted)}.detail-meta strong{font-size:13px}.detail-status{color:#75d5a5}.detail-description{color:var(--muted);font-size:13px;line-height:1.9;max-width:700px}.detail-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.chapter-section{margin-top:75px}.chapter-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.chapter-heading h2{margin:8px 0}.chapter-heading>span{color:var(--muted);font-size:12px}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chapter-row{background:var(--surface);border:1px solid #252c3a;border-radius:8px;padding:17px;display:flex;justify-content:space-between;gap:10px;font-size:12px}.chapter-row:hover{background:var(--surface-light)}.chapter-row span:last-child{color:var(--accent)}
+.reader-page{padding:25px 8% 70px}.reader-shell{max-width:900px;margin:0 auto}.reader-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:var(--surface);padding:15px;border-radius:8px}.reader-toolbar button,.reader-controls button{background:#252b39;color:white;border:1px solid #3b4354;padding:9px 13px;border-radius:6px;cursor:pointer}.reader-toolbar .reader-active{background:var(--accent);color:#100d19}.vertical-pages{display:flex;flex-direction:column;gap:10px;margin:20px auto;max-width:760px}.sample-page{min-height:430px;display:grid;place-items:center;text-align:center;padding:25px;background:linear-gradient(145deg,#1d2230,#10131b);border:1px dashed #55516c;color:#aeb6c5}.page-reader{max-width:760px;margin:20px auto}.reader-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}.reader-controls button:disabled{opacity:.35;cursor:not-allowed}.reader-note{text-align:center;color:var(--muted);font-size:11px}.reader-bottom{max-width:900px;margin:20px auto;display:flex;justify-content:space-between;color:var(--accent);font-size:13px}
+.simple-page{min-height:60vh;padding:90px 9%}.genre-directory{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.genre-directory a{background:var(--surface);padding:18px 25px;border:1px solid #303748;border-radius:8px}
+@media(max-width:900px){.hero{padding:60px 6%;grid-template-columns:1fr .7fr}.hero-art{transform:scale(.8)}.navbar{padding:0 5%}.nav-links{gap:13px}.catalog-section{padding:60px 6%}.comic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-strip{padding:25px 6%;grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.navbar{height:65px}.nav-links{display:none}.nav-button{padding:10px;font-size:10px}.hero{display:block;padding:55px 7%}.hero h1{font-size:42px}.hero-art{height:220px;margin-top:20px;transform:scale(.75)}.hero-symbol{font-size:150px}.hero-stats{gap:18px}.feature-strip{grid-template-columns:repeat(2,1fr);gap:20px 10px}.catalog-section{padding:50px 6%}.section-heading{align-items:stretch;flex-direction:column}.section-heading h2,.updates-section h2{font-size:29px}.search-box{width:100%}.comic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.comic-cover{height:215px}.cover-title{font-size:20px}.updates-section{margin:0 6% 50px;padding:25px;flex-direction:column;align-items:flex-start}.footer{padding:30px 6%;flex-direction:column;align-items:flex-start}.detail-page{padding:25px 6% 60px}.detail-hero{grid-template-columns:1fr;gap:25px}.detail-cover{min-height:300px;max-width:260px;width:100%}.detail-meta{gap:20px}.chapter-list{grid-template-columns:1fr}.reader-page{padding:20px 4%}.reader-toolbar{align-items:flex-start;flex-direction:column}}
+
+/* ===== NAVBAR ALIGNMENT FIX ===== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(12, 10, 22, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.navbar-inner {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #9333ea, #ec4899);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  flex: 1;
+}
+
+.nav-link {
+  color: #b8b4c8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #c084fc;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.nav-search,
+.nav-login,
+.nav-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 17px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.nav-search,
+.nav-login {
+  color: #e5e1ee;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-search:hover,
+.nav-login:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-register {
+  color: #ffffff;
+  background: linear-gradient(135deg, #9333ea, #c026d3);
+  border: 1px solid transparent;
+}
+
+.nav-register:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 1050px) {
+  .navbar-inner {
+    gap: 16px;
+    padding: 12px 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-search,
+  .nav-login,
+  .nav-register {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .nav-links {
+    order: 3;
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 5px 0;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .nav-search,
+  .nav-login,
+  .nav-register {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .brand {
+    font-size: 15px;
+  }
+}
+/* Authentication pages */
+.auth-page {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 35px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  background: #171421;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.auth-card h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.auth-card > p {
+  color: #aaa4b8;
+  margin-bottom: 25px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #393348;
+  border-radius: 8px;
+  background: #100e18;
+  color: white;
+  outline: none;
+}
+
+.auth-form input:focus {
+  border-color: #a66cff;
+}
+
+.auth-form button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #8b4de8;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-message {
+  margin-top: 18px;
+  color: #d8b8ff;
+  font-size: 14px;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #aaa4b8;
+}
+
+.auth-switch a {
+  color: #bd8aff;
+  font-weight: 600;
+}
+.library-page {
+  max-width: 1200px;
+  min-height: 65vh;
+  margin: auto;
+  padding: 50px 24px;
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #302a3d;
+}
+
+.library-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.library-header p {
+  color: #c5bdd2;
+}
+
+.library-email {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.logout-button {
+  padding: 11px 22px;
+  border: 1px solid #8b4de8;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.library-empty {
+  margin-top: 45px;
+  padding: 45px 20px;
+  text-align: center;
+  background: #171421;
+  border: 1px solid #302a3d;
+  border-radius: 15px;
+}
+
+.library-empty h2 {
+  margin-bottom: 12px;
+}
+
+.library-empty p {
+  color: #aaa4b8;
+  margin-bottom: 22px;
+}
+
+.library-empty a {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #8b4de8;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+/* User Profile */
+.profile-page {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 55px 20px;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 35px;
+  text-align: center;
+  background: #171421;
+  border: 1px solid #302a3d;
+  border-radius: 18px;
+}
+
+.profile-avatar {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #8b4de8;
+  color: white;
+  font-size: 35px;
+  font-weight: 700;
+}
+
+.profile-card h1 {
+  font-size: 27px;
+}
+
+.profile-email {
+  color: #aaa4b8;
+  margin-top: 5px;
+}
+
+.profile-details {
+  margin: 30px 0;
+  text-align: left;
+  border-top: 1px solid #302a3d;
+}
+
+.profile-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #302a3d;
+  font-size: 14px;
+}
+
+.profile-details span {
+  color: #aaa4b8;
+}
+
+.profile-details strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* MULTI-LANGUAGE SELECTOR */
+
+.language-section {
+  margin: 55px 0;
+}
+
+.language-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.language-heading h2 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.language-heading p {
+  color: #aaa;
+  margin: 0;
+}
+
+.language-total {
+  color: #c4a5ff;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.language-card {
+  background: #171522;
+  border: 1px solid #302a40;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.language-card:hover {
+  border-color: #9563e9;
+  transform: translateY(-2px);
+}
+
+.language-card-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.language-flag {
+  font-size: 30px;
+}
+
+.language-card h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.language-card p {
+  color: #aaa;
+  font-size: 13px;
+  margin: 0;
+}
+
+.language-read-button {
+  background: #7041bd;
+  color: white;
+  padding: 11px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.language-read-button:hover {
+  background: #8958dc;
+}
+
+@media (max-width: 700px) {
+  .language-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .language-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .language-card {
+    flex-wrap: wrap;
+  }
+
+  .language-read-button {
+    width: 100%;
+  }
+}
+/* Language-specific chapter lists */
+
+.language-chapter-group {
+  margin-top: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+
+.language-chapter-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.language-chapter-summary::-webkit-details-marker {
+  display: none;
+}
+
+.language-chapter-summary:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.language-chapter-list {
+  padding: 0 18px 14px;
+}
+
+.language-chapter-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.language-chapter-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.language-chapter-item span:last-child {
+  color: #b58aff;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .language-chapter-summary,
+  .language-chapter-item {
+    padding: 13px;
+    font-size: 13px;
+  }
+}
+
+/* ===== READER ADVERTISEMENT PLACEHOLDERS ===== */
+
+.reader-ad-slot {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100px;
+  margin: 22px auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  background: #11151e;
+  border: 1px dashed #45405a;
+  border-radius: 10px;
+}
+
+.reader-ad-label {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.reader-ad-slot strong {
+  color: #e4d9ff;
+  font-size: 13px;
+}
+
+.reader-ad-slot small {
+  color: #929bad;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .reader-ad-slot {
+    min-height: 80px;
+    margin: 15px auto;
+    padding: 12px;
+  }
+}
+
+/* ===== HOMEPAGE ADVERTISEMENT PLACEHOLDER ===== */
+
+.home-ad-slot {
+  width: calc(100% - 40px);
+  max-width: 970px;
+  min-height: 110px;
+  margin: 25px auto;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  background: #11151e;
+  border: 1px dashed #45405a;
+  border-radius: 10px;
+}
+
+.home-ad-slot span {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-ad-slot strong {
+  color: #e4d9ff;
+  font-size: 13px;
+}
+
+.home-ad-slot small {
+  color: #929bad;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .home-ad-slot {
+    min-height: 85px;
+    margin: 18px auto;
+  }
+}
+
+/* ===== LEGAL AND INFORMATION PAGES ===== */
+
+.legal-page {
+  min-height: 70vh;
+  padding: 55px 20px 80px;
+}
+
+.legal-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid #252b39;
+  border-radius: 12px;
+  line-height: 1.8;
+}
+
+.legal-content h1 {
+  margin: 12px 0 25px;
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.2;
+}
+
+.legal-content h1 span,
+.legal-content h2 {
+  color: var(--accent);
+}
+
+.legal-content h2 {
+  margin-top: 30px;
+  font-size: 20px;
+}
+
+.legal-content p,
+.legal-content li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.legal-content ul {
+  padding-left: 22px;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid #303747;
+}
+
+.legal-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.legal-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .legal-page {
+    padding: 25px 12px 50px;
+  }
+
+  .legal-content {
+    padding: 22px 17px;
+  }
+}
+
+/* ===== FOOTER LAYOUT IMPROVEMENT ===== */
+
+.footer {
+  width: 100%;
+  padding: 40px 6% 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  border-top: 1px solid #29243a;
+  background: #0d0b14;
+}
+
+.footer .brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.footer .brand > span:last-child {
+  color: var(--accent);
+}
+
+.footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 8px 0;
+}
+
+.footer-links a {
+  color: #b8b4c8;
+  font-size: 12px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+.footer small {
+  color: #777386;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 32px 18px 22px;
+  }
+
+  .footer-links {
+    gap: 15px;
+  }
+}
+
+/* ===== LIVE LATEST CHAPTER RELEASES ===== */
+.latest-page > h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 12px 0;
+  letter-spacing: -1px;
+}
+
+.release-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.release-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid #252c3a;
+  border-radius: 10px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.release-card:hover {
+  background: var(--surface-light);
+  border-color: #51416f;
+}
+
+.release-info {
+  min-width: 0;
+}
+
+.release-comic-title {
+  display: inline-block;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.release-comic-title:hover {
+  color: var(--accent);
+}
+
+.release-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.release-read-button {
+  flex-shrink: 0;
+  padding: 10px 14px;
+  color: #100d19;
+  background: var(--accent);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.release-read-button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .release-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .release-read-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ===== REAL COMIC COVER IMAGES ===== */
+.comic-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.comic-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.comic-cover .comic-tag,
+.comic-cover .cover-title,
+.comic-cover .cover-subtitle,
+.comic-cover .cover-decoration {
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+========== src\app\layout.tsx ==========
+
+
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import "./globals.css";
+
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+
+export const metadata: Metadata = {
+  title: "Greatest Manhua Hub",
+  description: "Discover manhua, manhwa and manga in one place.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body>
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
+
+        {children}
+
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
+
+
+========== src\app\admin\page.tsx ==========
+
+import MangaUpdatesSearch from "@/components/admin/MangaUpdatesSearch";
+import { connection } from "next/server";
+import { getAdminUser } from "@/lib/providers/admin";
+
+export const instant = false;
+
+export default async function AdminPage() {
+  await connection();
+
+  const admin = await getAdminUser();
+
+  if (!admin) {
+    return (
+      <main className="simple-page">
+        <h1>Access denied</h1>
+        <p>Administrator access is required to access this page.</p>
+      </main>
+    );
+  }
+
+  return (
+    <main className="simple-page">
+      <h1>Admin dashboard</h1>
+      <p>Manage your manhua catalog and metadata sources.</p>
+      <MangaUpdatesSearch />
+    </main>
+  );
+}
+
+
+
+========== src\app\manhua\[slug]\page.tsx ==========
+
+
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { getPublishedComics } from "@/lib/catalog/comics";
+import { createClient } from "@/lib/supabase/server";
+import { checkContentPermission } from "@/lib/providers/permissions";
+
+export const instant = false;
+
+const languageFlags: Record<string, string> = {
+  en: "🇬🇧",
+  id: "🇮🇩",
+  ja: "🇯🇵",
+  ko: "🇰🇷",
+  es: "🇪🇸",
+  fr: "🇫🇷",
+  de: "🇩🇪",
+  pt: "🇵🇹",
+  zh: "🇨🇳",
+};
+
+export default async function ComicPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  await connection();
+
+  const { slug } = await params;
+
+  const comics = await getPublishedComics();
+  const comic = comics.find((item) => item.slug === slug);
+
+  if (!comic) notFound();
+
+  const isFirstParty = comic.contentSource === "first_party";
+
+  // Verify permission to display comic metadata.
+  if (!isFirstParty) {
+    const canDisplayMetadata = await checkContentPermission({
+      comicId: String(comic.id),
+      resource: "metadata",
+    }).catch(() => false);
+
+    if (!canDisplayMetadata) notFound();
+  }
+
+  const supabase = await createClient();
+
+  const { data: languageData, error: languageError } =
+    await supabase
+      .from("comic_languages")
+      .select(`
+        id,
+        language_code,
+        language_name,
+        chapters (
+          id,
+          chapter_number,
+          title,
+          is_published
+        )
+      `)
+      .eq("comic_id", comic.id)
+      .eq("is_published", true)
+      .eq("chapters.is_published", true)
+      .order("language_name");
+
+  if (languageError) {
+    console.error(
+      "Failed to load comic languages:",
+      languageError.message
+    );
+  }
+
+  // Only include language editions that have chapter-display permission.
+  const authorizedLanguages = await Promise.all(
+    (languageData ?? []).map(async (language: any) => {
+      if (isFirstParty) return language;
+
+      const allowed = await checkContentPermission({
+        comicId: String(comic.id),
+        resource: "chapters",
+        languageId: language.id,
+      }).catch(() => false);
+
+      return allowed ? language : null;
+    })
+  );
+
+  const languages = authorizedLanguages
+    .filter(Boolean)
+    .map((language: any) => {
+      const chapters = (language.chapters ?? [])
+        .filter((chapter: any) => chapter.is_published === true)
+        .map((chapter: any) => ({
+          id: chapter.id,
+          number: Number(chapter.chapter_number),
+          title: chapter.title || `Chapter ${chapter.chapter_number}`,
+        }))
+        .sort((a: any, b: any) => a.number - b.number);
+
+      return {
+        id: language.id,
+        code: language.language_code,
+        name: language.language_name,
+        flag: languageFlags[language.language_code] ?? "🌐",
+        chapters,
+        chapterCount: chapters.length,
+      };
+    });
+
+  const totalPublishedChapters = languages.reduce(
+    (total, language) => total + language.chapterCount,
+    0
+  );
+
+  return (
+    <main className="detail-page">
+      <div className="detail-breadcrumb">
+        <Link href="/">Home</Link> / {comic.title}
+      </div>
+
+      <section className="detail-hero">
+        <div className={`detail-cover ${comic.coverClass}`}>
+          <div className="detail-cover-decoration">✦</div>
+          <h2>{comic.title}</h2>
+          <small>GREATEST MANHUA HUB</small>
+        </div>
+
+        <div className="detail-info">
+          <span className="eyebrow">COMIC DETAILS</span>
+          <h1>{comic.title}</h1>
+
+          <p className="detail-genres">
+            {comic.genre.join(" · ")}
+          </p>
+
+          <div className="detail-meta">
+            <div>
+              <span>Author</span>
+              <strong>{comic.author}</strong>
+            </div>
+
+            <div>
+              <span>Status</span>
+              <strong className="detail-status">{comic.status}</strong>
+            </div>
+
+            <div>
+              <span>Published Chapters</span>
+              <strong>{totalPublishedChapters}</strong>
+            </div>
+          </div>
+
+          <h3>Synopsis</h3>
+          <p className="detail-description">
+            {comic.description}
+          </p>
+        </div>
+      </section>
+
+      <section className="language-section">
+        <div className="language-heading">
+          <div>
+            <span className="eyebrow">CHOOSE YOUR LANGUAGE</span>
+            <h2>Available Languages</h2>
+            <p>
+              Select a language to explore its available chapters.
+            </p>
+          </div>
+
+          <span className="language-total">
+            {languages.length}{" "}
+            {languages.length === 1 ? "Language" : "Languages"}
+          </span>
+        </div>
+
+        {languages.length > 0 ? (
+          <div className="language-grid">
+            {languages.map((language: any) => (
+              <div className="language-card" key={language.id}>
+                <div className="language-card-info">
+                  <span className="language-flag">
+                    {language.flag}
+                  </span>
+
+                  <div>
+                    <h3>{language.name}</h3>
+                    <p>
+                      {language.chapterCount}{" "}
+                      {language.chapterCount === 1
+                        ? "chapter"
+                        : "chapters"}
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  href={`#language-${language.code}`}
+                  className="language-read-button"
+                >
+                  View Chapters →
+                </Link>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="empty-state">
+            No published language editions are available yet.
+          </p>
+        )}
+      </section>
+
+      <section className="chapter-section" id="chapters">
+        <div className="chapter-heading">
+          <div>
+            <span className="eyebrow">START YOUR JOURNEY</span>
+            <h2>Chapters by Language</h2>
+          </div>
+
+          <span>{totalPublishedChapters} published chapters</span>
+        </div>
+
+        {languages.map((language: any) => (
+          <details
+            className="language-chapter-group"
+            id={`language-${language.code}`}
+            key={language.id}
+          >
+            <summary className="language-chapter-summary">
+              <span>
+                {language.flag} {language.name}
+              </span>
+
+              <span>
+                {language.chapterCount} chapters
+              </span>
+            </summary>
+
+            {language.chapters.length > 0 ? (
+              <div className="language-chapter-list">
+                {language.chapters.map((chapter: any) => (
+                  <Link
+                    key={chapter.id}
+                    href={`/read/${comic.slug}/${language.code}/${chapter.number}`}
+                    className="language-chapter-item"
+                  >
+                    <span>
+                      Chapter {chapter.number} — {chapter.title}
+                    </span>
+
+                    <span>Read →</span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="empty-state">
+                No published chapters are available in this language yet.
+              </p>
+            )}
+          </details>
+        ))}
+      </section>
+    </main>
+  );
+}
+
+
+
+========== src\app\read\[slug]\[language]\[chapter]\page.tsx ==========
+
+
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { getPublishedComics } from "@/lib/catalog/comics";
+import { createClient } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { checkContentPermission } from "@/lib/providers/permissions";
+import Reader from "@/components/reader/Reader";
+
+export const instant = false;
+
+function getChapterObjectPath(imageUrl: string): string {
+  const configuredUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  if (!configuredUrl) {
+    throw new Error("Supabase URL is not configured.");
+  }
+
+  let url: URL;
+
+  try {
+    url = new URL(imageUrl);
+  } catch {
+    throw new Error("Invalid chapter image URL.");
+  }
+
+  const expectedOrigin = new URL(configuredUrl).origin;
+
+  if (url.origin !== expectedOrigin) {
+    throw new Error("Unexpected chapter image host.");
+  }
+
+  const prefix = "/storage/v1/object/public/chapter-pages/";
+
+  if (!url.pathname.startsWith(prefix)) {
+    throw new Error("Invalid chapter image URL.");
+  }
+
+  let objectPath: string;
+
+  try {
+    objectPath = decodeURIComponent(
+      url.pathname.slice(prefix.length)
+    );
+  } catch {
+    throw new Error("Invalid chapter image path.");
+  }
+
+  const segments = objectPath.split("/");
+
+  if (
+    !objectPath ||
+    segments.some(
+      (segment) =>
+        !segment ||
+        segment === "." ||
+        segment === ".." ||
+        segment.includes("\\") ||
+        /[\u0000-\u001F\u007F]/.test(segment)
+    )
+  ) {
+    throw new Error("Invalid chapter image path.");
+  }
+
+  return objectPath;
+}
+
+export default async function ReadPage({
+  params,
+}: {
+  params: Promise<{
+    slug: string;
+    language: string;
+    chapter: string;
+  }>;
+}) {
+  await connection();
+
+  const {
+    slug,
+    language,
+    chapter: chapterText,
+  } = await params;
+
+  const chapterNumber = Number(chapterText);
+
+  if (
+    !Number.isSafeInteger(chapterNumber) ||
+    chapterNumber < 1
+  ) {
+    notFound();
+  }
+
+  const comics = await getPublishedComics();
+  const comic = comics.find((item) => item.slug === slug);
+
+  if (!comic) notFound();
+
+  const supabase = await createClient();
+
+  // Find the requested published language edition.
+  const { data: languageEdition, error: languageError } =
+    await supabase
+      .from("comic_languages")
+      .select("id, language_code, language_name")
+      .eq("comic_id", comic.id)
+      .eq("language_code", language)
+      .eq("is_published", true)
+      .maybeSingle();
+
+  if (languageError) {
+    console.error("Language lookup failed:", languageError.message);
+  }
+
+  if (!languageEdition) notFound();
+
+  // Find the requested published chapter.
+  const { data: chapterData, error: chapterError } =
+    await supabase
+      .from("chapters")
+      .select("id, chapter_number, title")
+      .eq("comic_language_id", languageEdition.id)
+      .eq("chapter_number", chapterNumber)
+      .eq("is_published", true)
+      .maybeSingle();
+
+  if (chapterError) {
+    console.error("Chapter lookup failed:", chapterError.message);
+  }
+
+  if (!chapterData) notFound();
+
+  const isFirstParty = comic.contentSource === "first_party";
+
+  // Verify chapter and image permissions for provider-managed content.
+  if (!isFirstParty) {
+    const [canDisplayChapter, canDisplayImages] = await Promise.all([
+      checkContentPermission({
+        comicId: String(comic.id),
+        resource: "chapters",
+        languageId: languageEdition.id,
+        chapterId: chapterData.id,
+      }).catch(() => false),
+
+      checkContentPermission({
+        comicId: String(comic.id),
+        resource: "images",
+        languageId: languageEdition.id,
+        chapterId: chapterData.id,
+      }).catch(() => false),
+    ]);
+
+    if (!canDisplayChapter || !canDisplayImages) {
+      notFound();
+    }
+  }
+
+  // Retrieve chapter page records after permission verification.
+  const { data: pageData, error: pageError } = await supabase
+    .from("chapter_pages")
+    .select("page_number, image_url")
+    .eq("chapter_id", chapterData.id)
+    .order("page_number", { ascending: true });
+
+  if (pageError) {
+    console.error("Chapter pages lookup failed:", pageError.message);
+    throw new Error("Unable to load chapter pages.");
+  }
+
+  // Find published chapters for navigation.
+  const { data: chapterList, error: chapterListError } =
+    await supabase
+      .from("chapters")
+      .select("id, chapter_number")
+      .eq("comic_language_id", languageEdition.id)
+      .eq("is_published", true)
+      .order("chapter_number", { ascending: true });
+
+  if (chapterListError) {
+    console.error(
+      "Chapter navigation lookup failed:",
+      chapterListError.message
+    );
+  }
+
+  // Filter navigation to chapters the provider permits us to display.
+  const authorizedChapterList = isFirstParty
+    ? chapterList ?? []
+    : await Promise.all(
+        (chapterList ?? []).map(async (item) => {
+          const allowed = await checkContentPermission({
+            comicId: String(comic.id),
+            resource: "chapters",
+            languageId: languageEdition.id,
+            chapterId: item.id,
+          }).catch(() => false);
+
+          return allowed ? item : null;
+        })
+      ).then((items) =>
+        items.filter(
+          (item): item is NonNullable<typeof chapterList>[number] =>
+            item !== null
+        )
+      );
+
+  const availableChapters = authorizedChapterList.map(
+    (item) => Number(item.chapter_number)
+  );
+
+  const previousChapter = availableChapters
+    .filter((number) => number < chapterNumber)
+    .at(-1);
+
+  const nextChapter = availableChapters.find(
+    (number) => number > chapterNumber
+  );
+
+  // Generate short-lived signed URLs for chapter images.
+  const pages = await Promise.all(
+    (pageData ?? []).map(async (page) => {
+      const objectPath = getChapterObjectPath(page.image_url);
+
+      const { data, error } = await supabaseAdmin.storage
+        .from("chapter-pages")
+        .createSignedUrl(objectPath, 300);
+
+      if (error || !data?.signedUrl) {
+        console.error(
+          "Failed to generate chapter image URL:",
+          error
+        );
+
+        throw new Error("Unable to securely load chapter images.");
+      }
+
+      return {
+        pageNumber: page.page_number,
+        imageUrl: data.signedUrl,
+      };
+    })
+  );
+
+  return (
+    <main className="reader-page">
+      <div className="detail-breadcrumb">
+        <Link href="/">Home</Link>
+        {" / "}
+        <Link href={`/manhua/${comic.slug}`}>{comic.title}</Link>
+        {" / "}
+        <Link href={`/manhua/${comic.slug}`}>
+          {languageEdition.language_name}
+        </Link>
+        {" / "}
+        Chapter {chapterNumber}
+      </div>
+
+      <Reader
+        title={comic.title}
+        chapter={chapterNumber}
+        chapterTitle={chapterData.title}
+        languageName={languageEdition.language_name}
+        pages={pages}
+      />
+
+      <div className="reader-bottom">
+        {previousChapter ? (
+          <Link
+            href={`/read/${comic.slug}/${language}/${previousChapter}`}
+          >
+            ← Previous chapter
+          </Link>
+        ) : (
+          <span>First available chapter</span>
+        )}
+
+        {nextChapter ? (
+          <Link
+            href={`/read/${comic.slug}/${language}/${nextChapter}`}
+          >
+            Next chapter →
+          </Link>
+        ) : (
+          <span>Latest available chapter</span>
+        )}
+      </div>
+    </main>
+  );
+}
+
+
+
+========== src\components\comic\HomeCatalog.tsx ==========
+
+
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import type { Comic } from "@/types/comic";
+import ComicGrid from "@/components/comic/ComicGrid";
+import SearchBar from "@/components/search/SearchBar";
+
+type CatalogManhua = {
+  externalId: string;
+  title: string;
+  description: string | null;
+  year: string | null;
+  genres: string[];
+  sourceUrl: string;
+};
+
+type BrowseResponse = {
+  totalMatches: number;
+  returned: number;
+  results: CatalogManhua[];
+  error?: string;
+};
+
+export default function HomeCatalog({
+  items,
+  genres,
+}: {
+  items: Comic[];
+  genres: string[];
+}) {
+  const [search, setSearch] = useState("");
+  const [genre, setGenre] = useState("All");
+
+  const [page, setPage] = useState(1);
+  const [catalog, setCatalog] = useState<CatalogManhua[]>([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function fetchCatalogPage(pageNumber: number) {
+    const response = await fetch(
+      `/api/catalog/mangaupdates/browse?letter=A&page=${pageNumber}`
+    );
+
+    const data = (await response.json()) as BrowseResponse;
+
+    if (!response.ok) {
+      throw new Error(data.error || "Unable to load the catalog.");
+    }
+
+    return data;
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadInitialCatalog() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const data = await fetchCatalogPage(1);
+
+        if (cancelled) return;
+
+        setCatalog(data.results || []);
+        setTotal(data.totalMatches || 0);
+        setPage(1);
+      } catch (err) {
+        if (cancelled) return;
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load manhua."
+        );
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadInitialCatalog();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function loadMore() {
+    if (loading || catalog.length >= total) return;
+
+    setLoading(true);
+    setError("");
+
+    const nextPage = page + 1;
+
+    try {
+      const data = await fetchCatalogPage(nextPage);
+
+      const newResults = data.results || [];
+
+      setCatalog((previous) => {
+        const existingIds = new Set(
+          previous.map((item) => item.externalId)
+        );
+
+        const uniqueResults = newResults.filter(
+          (item) => !existingIds.has(item.externalId)
+        );
+
+        return [...previous, ...uniqueResults];
+      });
+
+      setTotal(data.totalMatches || total);
+      setPage(nextPage);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to load more manhua."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const filtered = useMemo(
+    () =>
+      items.filter(
+        (comic) =>
+          comic.title.toLowerCase().includes(search.toLowerCase()) &&
+          (genre === "All" || comic.genre.includes(genre))
+      ),
+    [items, search, genre]
+  );
+
+  return (
+    <>
+      <section className="catalog-section" id="catalog">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">DISCOVER NEW WORLDS</div>
+
+            <h2>
+              Browse All <span>Manhua</span>
+            </h2>
+
+            <p>
+              Discover manhua from the MangaUpdates catalog.
+            </p>
+
+            <p className="text-sm text-gray-400 mt-2">
+              Showing {catalog.length.toLocaleString()} of{" "}
+              {total.toLocaleString()} catalog records.
+            </p>
+          </div>
+        </div>
+
+        {loading && catalog.length === 0 && (
+          <p className="muted-text">
+            Loading manhua catalog...
+          </p>
+        )}
+
+        {error && catalog.length === 0 && (
+          <div className="empty-state">
+            <p>{error}</p>
+
+            <button
+              className="primary-button"
+              onClick={async () => {
+                setLoading(true);
+                setError("");
+
+                try {
+                  const data = await fetchCatalogPage(1);
+                  setCatalog(data.results || []);
+                  setTotal(data.totalMatches || 0);
+                  setPage(1);
+                } catch (err) {
+                  setError(
+                    err instanceof Error
+                      ? err.message
+                      : "Unable to load manhua."
+                  );
+                } finally {
+                  setLoading(false);
+                }
+              }}
+            >
+              Try Again
+            </button>
+          </div>
+        )}
+
+        {!loading && !error && catalog.length === 0 && (
+          <p className="empty-state">
+            No manhua records found.
+          </p>
+        )}
+
+        <div className="comic-grid">
+          {catalog.map((manhua) => (
+            <article
+              key={manhua.externalId}
+              className="comic-card"
+            >
+              <div className="comic-cover cover-one">
+                <div className="cover-decoration">✦</div>
+
+                <span className="comic-tag">
+                  MANHUA
+                </span>
+
+                <div className="cover-title">
+                  {manhua.title}
+                </div>
+
+                <div className="cover-subtitle">
+                  CATALOG LISTING
+                </div>
+              </div>
+
+              <div className="comic-info">
+                <div className="comic-category">
+                  {manhua.genres.length
+                    ? manhua.genres.join(" · ")
+                    : "Manhua"}
+                </div>
+
+                <h3>{manhua.title}</h3>
+
+                <div className="comic-meta">
+                  <span>
+                    {manhua.year || "Year unknown"}
+                  </span>
+
+                  <span className="status">
+                    <i />
+                    Catalog
+                  </span>
+                </div>
+
+                {manhua.description && (
+                  <p className="mt-3 text-sm text-gray-400 line-clamp-3">
+                    {manhua.description}
+                  </p>
+                )}
+
+                <a
+                  href={manhua.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-violet-400 text-sm mt-3 inline-block"
+                >
+                  View source information
+                </a>
+
+                <p className="text-xs text-gray-500 mt-2">
+                  Chapter availability not yet verified
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {catalog.length > 0 && catalog.length < total && (
+          <div className="flex justify-center mt-10">
+            <button
+              className="primary-button"
+              disabled={loading}
+              onClick={() => void loadMore()}
+            >
+              {loading
+                ? "Loading..."
+                : "Load More Manhua"}
+            </button>
+          </div>
+        )}
+
+        {error && catalog.length > 0 && (
+          <p className="text-sm text-red-400 text-center mt-3">
+            {error}
+          </p>
+        )}
+
+        {catalog.length > 0 && catalog.length >= total && (
+          <p className="text-sm text-gray-400 text-center mt-8">
+            You have reached the end of this catalog listing.
+          </p>
+        )}
+
+        <p className="text-xs text-gray-500 mt-6">
+          Catalog metadata provided by MangaUpdates.
+        </p>
+      </section>
+
+      <section className="catalog-section">
+        <div className="section-heading">
+          <div>
+            <div className="eyebrow">
+              YOUR WEBSITE LIBRARY
+            </div>
+
+            <h2>
+              Published <span>Titles</span>
+            </h2>
+
+            <p>
+              Manhua already added to your website.
+            </p>
+          </div>
+
+          <SearchBar
+            value={search}
+            onChange={setSearch}
+          />
+        </div>
+
+        <div className="genre-list">
+          <button
+            className={genre === "All" ? "genre active" : "genre"}
+            onClick={() => setGenre("All")}
+          >
+            All
+          </button>
+
+          {genres.map((item) => (
+            <button
+              key={item}
+              className={
+                genre === item ? "genre active" : "genre"
+              }
+              onClick={() => setGenre(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        <ComicGrid items={filtered} />
+      </section>
+    </>
+  );
+}
+
+
+
+========== src\components\comic\ComicCard.tsx ==========
+
+
+import Link from "next/link";
+import type { Comic } from "@/types/comic";
+
+export default function ComicCard({ comic }: { comic: Comic }) {
+  return (
+    <Link
+      href={`/manhua/${comic.slug}`}
+      className="comic-card"
+    >
+      <div className={`comic-cover ${comic.coverClass}`}>
+        {comic.coverUrl ? (
+          <img
+            className="comic-cover-image"
+            src={comic.coverUrl}
+            alt={`${comic.title} cover`}
+            loading="lazy"
+          />
+        ) : (
+          <div className="cover-decoration">✦</div>
+        )}
+
+        <span className="comic-tag">MANHUA</span>
+
+        <div className="cover-title">{comic.title}</div>
+
+        <div className="cover-subtitle">
+          GREATEST MANHUA HUB
+        </div>
+      </div>
+
+      <div className="comic-info">
+        <div className="comic-category">
+          {comic.genre.length > 0
+            ? comic.genre.join(" · ")
+            : "Uncategorized"}
+        </div>
+
+        <h3>{comic.title}</h3>
+
+        <div className="comic-meta">
+          <span>Chapter {comic.chapters}</span>
+
+          <span className="status">
+            <i />
+            {comic.status}
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+
+
+========== src\components\comic\SearchCatalog.tsx ==========
+
+"use client";
+
+import { useMemo, useState } from "react";
+import type { Comic } from "@/types/comic";
+import ComicGrid from "@/components/comic/ComicGrid";
+import SearchBar from "@/components/search/SearchBar";
+
+export default function SearchCatalog({
+  items,
+  initialGenre = "",
+}: {
+  items: Comic[];
+  initialGenre?: string;
+}) {
+  const [query, setQuery] = useState("");
+  const [genre, setGenre] = useState(initialGenre);
+
+  const results = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    return items.filter((comic) => {
+      const matchesQuery =
+        !normalizedQuery ||
+        comic.title.toLowerCase().includes(normalizedQuery) ||
+        comic.author.toLowerCase().includes(normalizedQuery);
+
+      const matchesGenre =
+        !genre || comic.genre.includes(genre);
+
+      return matchesQuery && matchesGenre;
+    });
+  }, [items, query, genre]);
+
+  const genres = Array.from(
+    new Set(items.flatMap((comic) => comic.genre))
+  ).sort();
+
+  return (
+    <main className="catalog-section">
+      <div className="eyebrow">DISCOVER</div>
+
+      <h1>Search Manhua</h1>
+
+      <SearchBar value={query} onChange={setQuery} />
+
+      <div className="genre-list">
+        <button
+          className={genre === "" ? "genre active" : "genre"}
+          onClick={() => setGenre("")}
+        >
+          All
+        </button>
+
+        {genres.map((item) => (
+          <button
+            key={item}
+            className={genre === item ? "genre active" : "genre"}
+            onClick={() => setGenre(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      <p className="muted-text">
+        {results.length} titles found
+      </p>
+
+      <ComicGrid items={results} />
+    </main>
+  );
+}
+
+
+
+========== src\components\admin\MangaUpdatesSearch.tsx ==========
+
+
+"use client";
+
+import { useState } from "react";
+import type { FormEvent } from "react";
+
+type Manhua = {
+  externalId: string;
+  title: string;
+  description: string | null;
+  year: string | null;
+  genres: string[];
+  sourceUrl: string;
+  sourceUpdatedAt: string | null;
+};
+
+type SearchResponse = {
+  source: string;
+  search: string;
+  page: number;
+  totalMatches: number;
+  returned: number;
+  results: Manhua[];
+};
+
+type ErrorResponse = {
+  error?: string;
+};
+
+type ImportResponse = {
+  success?: boolean;
+  message?: string;
+  error?: string;
+};
+
+export default function MangaUpdatesSearch() {
+  const [search, setSearch] = useState("");
+  const [results, setResults] = useState<Manhua[]>([]);
+  const [totalMatches, setTotalMatches] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [importingId, setImportingId] = useState<string | null>(null);
+  const [importStatus, setImportStatus] = useState<
+    Record<string, string>
+  >({});
+
+  async function handleSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (search.trim().length < 2) {
+      setError("Enter at least two characters.");
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    setResults([]);
+    setTotalMatches(0);
+    setImportStatus({});
+
+    try {
+      const response = await fetch(
+        "/api/admin/catalog/mangaupdates/search",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            search: search.trim(),
+            page: 1,
+          }),
+        }
+      );
+
+      const data: unknown = await response.json();
+
+      if (!response.ok) {
+        const errorMessage =
+          typeof data === "object" &&
+          data !== null &&
+          "error" in data &&
+          typeof (data as ErrorResponse).error === "string"
+            ? (data as ErrorResponse).error
+            : "Search failed.";
+
+        throw new Error(errorMessage);
+      }
+
+      const searchData = data as SearchResponse;
+
+      setResults(
+        Array.isArray(searchData.results)
+          ? searchData.results
+          : []
+      );
+
+      setTotalMatches(
+        typeof searchData.totalMatches === "number"
+          ? searchData.totalMatches
+          : 0
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to search MangaUpdates."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleImport(manhua: Manhua) {
+    setImportingId(manhua.externalId);
+
+    setImportStatus((previous) => ({
+      ...previous,
+      [manhua.externalId]: "",
+    }));
+
+    try {
+      const response = await fetch(
+        "/api/admin/catalog/mangaupdates/import",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(manhua),
+        }
+      );
+
+      const data = (await response.json()) as ImportResponse;
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Unable to import metadata."
+        );
+      }
+
+      setImportStatus((previous) => ({
+        ...previous,
+        [manhua.externalId]:
+          data.message || "Metadata imported successfully.",
+      }));
+    } catch (err) {
+      setImportStatus((previous) => ({
+        ...previous,
+        [manhua.externalId]:
+          err instanceof Error
+            ? err.message
+            : "Unable to import metadata.",
+      }));
+    } finally {
+      setImportingId(null);
+    }
+  }
+
+  return (
+    <section className="mt-8 space-y-6">
+      <div>
+        <h2 className="text-2xl font-semibold">
+          Manhua Catalog Search
+        </h2>
+
+        <p className="mt-2 text-sm text-gray-400">
+          Search MangaUpdates for real manhua metadata.
+        </p>
+      </div>
+
+      <form
+        onSubmit={handleSearch}
+        className="flex flex-wrap gap-3"
+      >
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search manhua titles..."
+          className="min-w-0 flex-1 rounded-lg border border-gray-700 bg-gray-900 px-4 py-3 text-white"
+        />
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-lg bg-violet-600 px-6 py-3 font-medium text-white disabled:opacity-50"
+        >
+          {loading ? "Searching..." : "Search"}
+        </button>
+      </form>
+
+      {error && (
+        <p className="text-sm text-red-400">{error}</p>
+      )}
+
+      {!loading && results.length > 0 && (
+        <p className="text-sm text-gray-400">
+          Showing {results.length} manhua results.
+          Total API matches: {totalMatches}
+        </p>
+      )}
+
+      {!loading && results.length === 0 && !error && (
+        <p className="text-sm text-gray-500">
+          Search for a title to see matching manhua.
+        </p>
+      )}
+
+      <div className="space-y-4">
+        {results.map((manhua) => (
+          <article
+            key={manhua.externalId}
+            className="rounded-xl border border-gray-700 bg-gray-900 p-5"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lg font-semibold text-white">
+                  {manhua.title}
+                </h3>
+
+                <p className="mt-1 text-sm text-gray-400">
+                  Year: {manhua.year || "Unknown"} · ID:{" "}
+                  {manhua.externalId}
+                </p>
+              </div>
+
+              <a
+                href={manhua.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-violet-400 hover:underline"
+              >
+                MangaUpdates source
+              </a>
+            </div>
+
+            {manhua.description && (
+              <p className="mt-3 whitespace-pre-line text-sm text-gray-300">
+                {manhua.description}
+              </p>
+            )}
+
+            {manhua.genres.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {manhua.genres.map((genre) => (
+                  <span
+                    key={genre}
+                    className="rounded-full bg-gray-800 px-3 py-1 text-xs text-gray-300"
+                  >
+                    {genre}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <p className="mt-4 text-xs text-gray-500">
+              Metadata preview only. No cover or chapter content imported.
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => handleImport(manhua)}
+                disabled={importingId !== null}
+                className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {importingId === manhua.externalId
+                  ? "Checking permission..."
+                  : "Import metadata"}
+              </button>
+
+              {importStatus[manhua.externalId] && (
+                <p className="text-sm text-gray-300">
+                  {importStatus[manhua.externalId]}
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+
+========== src\components\reader\Reader.tsx ==========
+
+
+"use client";
+
+import { useState } from "react";
+import VerticalReader from "./VerticalReader";
+
+type ReaderPage = {
+  pageNumber: number;
+  imageUrl: string;
+};
+
+type ReaderProps = {
+  title: string;
+  chapter: number;
+  chapterTitle: string | null;
+  languageName: string;
+  pages: ReaderPage[];
+};
+
+function AdPlaceholder({ position }: { position: string }) {
+  return (
+    <div
+      className="reader-ad-slot"
+      role="complementary"
+      aria-label="Advertisement placeholder"
+    >
+      <span className="reader-ad-label">ADVERTISEMENT</span>
+      <strong>{position}</strong>
+      <small>Advertisement space reserved</small>
+    </div>
+  );
+}
+
+export default function Reader({
+  title,
+  chapter,
+  chapterTitle,
+  languageName,
+  pages,
+}: ReaderProps) {
+  const [mode, setMode] = useState<"vertical" | "pages">("vertical");
+  const [page, setPage] = useState(0);
+
+  const totalPages = pages.length;
+  const currentPage = pages[page];
+
+  return (
+    <section className="reader-shell">
+      <div className="reader-toolbar">
+        <div>
+          <strong>
+            {title} — Chapter {chapter}
+          </strong>
+
+          {chapterTitle && <p>{chapterTitle}</p>}
+
+          <small>Language: {languageName}</small>
+        </div>
+
+        <div>
+          <button
+            onClick={() => setMode("vertical")}
+            className={mode === "vertical" ? "reader-active" : ""}
+          >
+            Vertical
+          </button>
+
+          <button
+            onClick={() => setMode("pages")}
+            className={mode === "pages" ? "reader-active" : ""}
+          >
+            Page by page
+          </button>
+        </div>
+      </div>
+
+      <AdPlaceholder position="Reader top banner" />
+
+      {totalPages > 0 ? (
+        mode === "vertical" ? (
+          <VerticalReader
+            pages={pages.map((item) => item.imageUrl)}
+          />
+        ) : (
+          <div className="page-reader">
+            {currentPage && (
+              <img
+                className="sample-page"
+                src={currentPage.imageUrl}
+                alt={`Chapter ${chapter}, page ${currentPage.pageNumber}`}
+              />
+            )}
+
+            <div className="reader-controls">
+              <button
+                disabled={page === 0}
+                onClick={() => setPage((current) => current - 1)}
+              >
+                ← Previous
+              </button>
+
+              <span>
+                Page {page + 1} / {totalPages}
+              </span>
+
+              <button
+                disabled={page === totalPages - 1}
+                onClick={() => setPage((current) => current + 1)}
+              >
+                Next →
+              </button>
+            </div>
+          </div>
+        )
+      ) : (
+        <div className="sample-page">
+          No chapter images have been uploaded for this chapter yet.
+        </div>
+      )}
+
+      <AdPlaceholder position="Reader bottom banner" />
+
+      <p className="reader-note">
+        Reading in {languageName}
+      </p>
+    </section>
+  );
+}
+
+
+
+========== src\components\reader\PageReader.tsx ==========
+
+"use client";
+import { useState } from "react";
+export default function PageReader({ pages }: { pages: string[] }) {
+  const [index, setIndex] = useState(0);
+  if (!pages.length) return <p>No authorized pages have been added yet.</p>;
+  return <div className="page-reader">
+    <img src={pages[index]} alt={`Page ${index + 1}`} />
+    <div className="reader-controls">
+      <button disabled={index === 0} onClick={() => setIndex((n) => n - 1)}>← Previous</button>
+      <span>{index + 1} / {pages.length}</span>
+      <button disabled={index === pages.length - 1} onClick={() => setIndex((n) => n + 1)}>Next →</button>
+    </div>
+  </div>;
+}
+
+
+
+========== src\lib\catalog\comics.ts ==========
+
+
+import { createClient } from "@/lib/supabase/server";
+import type { Comic } from "@/types/comic";
+
+const coverClasses = [
+  "cover-one",
+  "cover-two",
+  "cover-three",
+  "cover-four",
+  "cover-five",
+  "cover-six",
+  "cover-seven",
+  "cover-eight",
+];
+
+export async function getPublishedComics(): Promise<Comic[]> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("comics")
+    .select(`
+      id,
+      title,
+      slug,
+      description,
+      cover_url,
+      author,
+      status,
+      content_source,
+      created_at,
+      comic_genres (
+        genres (
+          name
+        )
+      ),
+      chapters(count)
+    `)
+    .eq("is_published", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Failed to load comics:", error.message);
+    throw new Error("Unable to load the comic catalog.");
+  }
+
+  return (data ?? []).map((comic: any, index: number) => ({
+    id: comic.id,
+    slug: comic.slug,
+    title: comic.title,
+    genre: (comic.comic_genres ?? [])
+      .map((item: any) => item.genres?.name)
+      .filter(Boolean),
+    author: comic.author || "Unknown",
+    status:
+      comic.status === "completed"
+        ? "Completed"
+        : comic.status === "hiatus"
+          ? "Hiatus"
+          : "Ongoing",
+    description: comic.description || "",
+    chapters: comic.chapters?.[0]?.count ?? 0,
+    coverClass: coverClasses[index % coverClasses.length],
+    coverUrl: comic.cover_url || null,
+    latestUpdated: comic.created_at
+      ? new Date(comic.created_at).toLocaleDateString("en-IN")
+      : "Recently added",
+    contentSource: comic.content_source,
+  }));
+}
+
+
+
+========== src\lib\providers\permissions.ts ==========
+
+
+import "server-only";
+
+import { supabaseAdmin } from "@/lib/supabase/admin";
+
+export type ContentResource =
+  | "metadata"
+  | "cover"
+  | "chapters"
+  | "images";
+
+type PermissionRequest = {
+  comicId: string;
+  resource: ContentResource;
+  languageId?: string;
+  chapterId?: string;
+  requireImageCaching?: boolean;
+};
+
+type PermissionRecord = {
+  provider_id: string;
+  permission_scope: "comic" | "language" | "chapter";
+  permission_status: string;
+  comic_language_id: string | null;
+  chapter_id: string | null;
+  can_display_metadata: boolean;
+  can_display_cover: boolean;
+  can_display_chapters: boolean;
+  can_display_images: boolean;
+  can_cache_images: boolean;
+  valid_from: string | null;
+  valid_until: string | null;
+};
+
+function isPermissionWithinValidityPeriod(
+  permission: PermissionRecord,
+  now: number
+): boolean {
+  if (permission.valid_from) {
+    const start = new Date(permission.valid_from).getTime();
+
+    if (!Number.isFinite(start) || start > now) {
+      return false;
+    }
+  }
+
+  if (permission.valid_until) {
+    const end = new Date(permission.valid_until).getTime();
+
+    if (!Number.isFinite(end) || end <= now) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+export async function checkContentPermission(
+  request: PermissionRequest
+): Promise<boolean> {
+  const {
+    comicId,
+    resource,
+    languageId,
+    chapterId,
+    requireImageCaching = false,
+  } = request;
+
+  // Validate required identifiers.
+  if (!comicId) {
+    return false;
+  }
+
+  if (chapterId && !languageId) {
+    return false;
+  }
+
+  if (
+    (resource === "chapters" || resource === "images") &&
+    !languageId
+  ) {
+    return false;
+  }
+
+  // Retrieve permissions for this comic.
+  const { data, error } = await supabaseAdmin
+    .from("content_permissions")
+    .select(`
+      provider_id,
+      permission_scope,
+      permission_status,
+      comic_language_id,
+      chapter_id,
+      can_display_metadata,
+      can_display_cover,
+      can_display_chapters,
+      can_display_images,
+      can_cache_images,
+      valid_from,
+      valid_until
+    `)
+    .eq("comic_id", comicId);
+
+  if (error) {
+    throw new Error("Unable to verify content permissions.");
+  }
+
+  if (!data) {
+    return false;
+  }
+
+  const records = data as PermissionRecord[];
+
+  // Find the most specific applicable permission.
+  const chapterPermissions = chapterId
+    ? records.filter(
+        (p) =>
+          p.permission_scope === "chapter" &&
+          p.chapter_id === chapterId
+      )
+    : [];
+
+  const languagePermissions = languageId
+    ? records.filter(
+        (p) =>
+          p.permission_scope === "language" &&
+          p.comic_language_id === languageId
+      )
+    : [];
+
+  const comicPermissions = records.filter(
+    (p) => p.permission_scope === "comic"
+  );
+
+  // Specific permissions override inherited permissions.
+  const selected =
+    chapterPermissions.length > 0
+      ? chapterPermissions
+      : languagePermissions.length > 0
+        ? languagePermissions
+        : comicPermissions;
+
+  // Deny missing or ambiguous permissions.
+  if (selected.length !== 1) {
+    return false;
+  }
+
+  const permission = selected[0];
+
+  // Only explicitly approved permissions are accepted.
+  if (permission.permission_status !== "approved") {
+    return false;
+  }
+
+  // Check permission validity dates.
+  if (!isPermissionWithinValidityPeriod(permission, Date.now())) {
+    return false;
+  }
+
+  // Verify that the associated provider is enabled.
+  const { data: provider, error: providerError } = await supabaseAdmin
+    .from("content_providers")
+    .select("is_enabled")
+    .eq("id", permission.provider_id)
+    .maybeSingle();
+
+  if (providerError) {
+    throw new Error("Unable to verify content provider status.");
+  }
+
+  if (!provider || provider.is_enabled !== true) {
+    return false;
+  }
+
+  // Check authorization for the requested resource.
+  const resourceAllowed = {
+    metadata: permission.can_display_metadata,
+    cover: permission.can_display_cover,
+    chapters: permission.can_display_chapters,
+    images: permission.can_display_images,
+  }[resource];
+
+  if (!resourceAllowed) {
+    return false;
+  }
+
+  // Image caching requires separate authorization.
+  if (
+    resource === "images" &&
+    requireImageCaching &&
+    !permission.can_cache_images
+  ) {
+    return false;
+  }
+
+  return true;
+}
+
+
+
+========== src\types\comic.ts ==========
+
+export type ContentSource =
+  | "first_party"
+  | "licensed"
+  | "creator"
+  | "metadata_only";
+
+export type Comic = {
+  id: string | number;
+  slug: string;
+  title: string;
+  genre: string[];
+  author: string;
+  status: "Ongoing" | "Completed" | "Hiatus";
+  description: string;
+  chapters: number;
+  coverClass: string;
+  coverUrl?: string | null;
+  latestUpdated: string;
+  contentSource: ContentSource;
+};
+
+export type Chapter = {
+  number: number;
+  title: string;
+  updatedAt: string;
+};
+
+
+
+========== src\data\comics.ts ==========
+
+
+import type { Comic, Chapter } from "@/types/comic";
+
+export const comics: Comic[] = [
+  { id: 1, slug: "the-reborn-emperor", title: "The Reborn Emperor", genre: ["Action", "Fantasy"], author: "Demo Studio", status: "Ongoing", description: "A legendary emperor returns to a world that betrayed him. Armed with ancient knowledge and an unbreakable will, he begins his journey to reclaim everything.", chapters: 128, coverClass: "cover-one", latestUpdated: "Today", contentSource: "first_party" },
+  { id: 2, slug: "shadow-monarch", title: "Shadow Monarch", genre: ["Fantasy", "Action"], author: "Demo Studio", status: "Ongoing", description: "A mysterious power awakens within an ordinary soul, changing the fate of an entire kingdom.", chapters: 96, coverClass: "cover-two", latestUpdated: "Yesterday", contentSource: "first_party" },
+  { id: 3, slug: "eternal-sword", title: "Eternal Sword", genre: ["Adventure", "Action"], author: "Demo Studio", status: "Ongoing", description: "A young warrior discovers an ancient sword and embarks on a journey through a dangerous world.", chapters: 215, coverClass: "cover-three", latestUpdated: "2 days ago", contentSource: "first_party" },
+  { id: 4, slug: "the-divine-architect", title: "The Divine Architect", genre: ["Fantasy", "Magic"], author: "Demo Studio", status: "Ongoing", description: "A gifted architect discovers the power to reshape reality itself.", chapters: 74, coverClass: "cover-four", latestUpdated: "Today", contentSource: "first_party" },
+  { id: 5, slug: "return-of-the-legend", title: "Return of the Legend", genre: ["Action", "Fantasy"], author: "Demo Studio", status: "Ongoing", description: "A forgotten legend returns to settle old scores and rewrite history.", chapters: 182, coverClass: "cover-five", latestUpdated: "3 days ago", contentSource: "first_party" },
+  { id: 6, slug: "love-beyond-time", title: "Love Beyond Time", genre: ["Romance", "Fantasy"], author: "Demo Studio", status: "Ongoing", description: "Two souls separated by time discover that destiny has other plans.", chapters: 52, coverClass: "cover-six", latestUpdated: "Yesterday", contentSource: "first_party" },
+  { id: 7, slug: "the-last-mage", title: "The Last Mage", genre: ["Magic", "Fantasy"], author: "Demo Studio", status: "Ongoing", description: "The last surviving mage must protect the secrets of an ancient magical civilization.", chapters: 109, coverClass: "cover-seven", latestUpdated: "4 days ago", contentSource: "first_party" },
+  { id: 8, slug: "kingdom-of-ash", title: "Kingdom of Ash", genre: ["Adventure", "Fantasy"], author: "Demo Studio", status: "Ongoing", description: "From the ashes of a fallen kingdom, a new ruler rises.", chapters: 67, coverClass: "cover-eight", latestUpdated: "Today", contentSource: "first_party" },
+];
+
+export const genres = ["Action", "Adventure", "Fantasy", "Magic", "Romance"];
+
+export function getComic(slug: string) {
+  return comics.find((comic) => comic.slug === slug);
+}
+
+export function getChapters(comic: { chapters: number }): Chapter[] {
+  return Array.from({ length: comic.chapters }, (_, index) => {
+    const number = comic.chapters - index;
+    return { number, title: `Chapter ${number}`, updatedAt: "Demo chapter" };
+  });
+}
+

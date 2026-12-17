@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 
 const publicLinks = [
   { name: "Home", href: "/" },
+  { name: "Discover", href: "/discover" },
   { name: "Latest", href: "/latest" },
   { name: "Popular", href: "/popular" },
   { name: "Genres", href: "/genres" },
@@ -31,7 +32,9 @@ export default function Navbar() {
     let mounted = true;
 
     async function checkUser() {
-      const { data: { session } } = await supabase.auth.getSession();
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
       if (mounted) {
         setUser(session?.user ?? null);
@@ -92,7 +95,8 @@ export default function Navbar() {
               href={link.href}
               className={`nav-link ${
                 pathname === link.href ||
-                (link.href !== "/" && pathname.startsWith(link.href + "/"))
+                (link.href !== "/" &&
+                  pathname.startsWith(link.href + "/"))
                   ? "active"
                   : ""
               }`}
@@ -107,8 +111,8 @@ export default function Navbar() {
             Search
           </Link>
 
-          {!loading && (
-            user ? (
+          {!loading &&
+            (user ? (
               <button
                 type="button"
                 onClick={handleLogout}
@@ -127,8 +131,7 @@ export default function Navbar() {
                   Sign Up
                 </Link>
               </>
-            )
-          )}
+            ))}
         </div>
       </div>
     </header>

@@ -10,6 +10,11 @@ import {
   type PermissionStatus,
 } from "@/lib/providers/permission-service";
 
+type PermissionPatchBody = {
+  permissionId?: unknown;
+  status?: unknown;
+};
+
 function hasValidOrigin(request: NextRequest): boolean {
   return request.headers.get("origin") === request.nextUrl.origin;
 }
@@ -17,8 +22,14 @@ function hasValidOrigin(request: NextRequest): boolean {
 function isValidUUID(value: unknown): value is string {
   return (
     typeof value === "string" &&
-    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+      value
+    )
   );
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export async function GET() {
@@ -43,7 +54,10 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   try {
     if (!hasValidOrigin(request)) {
-      return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+      return NextResponse.json(
+        { error: "Invalid request origin." },
+        { status: 403 }
+      );
     }
 
     const admin = await getAdminUser();
@@ -52,7 +66,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized." }, { status: 403 });
     }
 
-    const body = await request.json();
+    const body: unknown = await request.json();
+
+    if (!isObject(body)) {
+      return NextResponse.json(
+        { error: "Invalid permission request body." },
+        { status: 400 }
+      );
+    }
 
     const input = body as ContentPermissionInput;
 
@@ -68,10 +89,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (
-      input.status !== undefined &&
-      input.status !== "pending"
-    ) {
+    if (input.status !== undefined && input.status !== "pending") {
       return NextResponse.json(
         { error: "New permissions must start with pending status." },
         { status: 400 }
@@ -109,7 +127,10 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     if (!hasValidOrigin(request)) {
-      return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+      return NextResponse.json(
+        { error: "Invalid request origin." },
+        { status: 403 }
+      );
     }
 
     const admin = await getAdminUser();
@@ -118,10 +139,18 @@ export async function PATCH(request: NextRequest) {
       return NextResponse.json({ error: "Unauthorized." }, { status: 403 });
     }
 
-    const body = await request.json();
+    const body: unknown = await request.json();
 
-    const permissionId = body.permissionId;
-    const status = body.status as PermissionStatus;
+    if (!isObject(body)) {
+      return NextResponse.json(
+        { error: "Invalid permission update body." },
+        { status: 400 }
+      );
+    }
+
+    const patchBody = body as PermissionPatchBody;
+    const permissionId = patchBody.permissionId;
+    const status = patchBody.status;
 
     const allowedStatuses: PermissionStatus[] = [
       "pending",
@@ -133,7 +162,8 @@ export async function PATCH(request: NextRequest) {
 
     if (
       !isValidUUID(permissionId) ||
-      !allowedStatuses.includes(status)
+      typeof status !== "string" ||
+      !allowedStatuses.includes(status as PermissionStatus)
     ) {
       return NextResponse.json(
         { error: "Invalid permission ID or status." },
@@ -141,7 +171,10 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    const permission = await updatePermissionStatus(permissionId, status);
+    const permission = await updatePermissionStatus(
+      permissionId,
+      status as PermissionStatus
+    );
 
     return NextResponse.json({ permission });
   } catch {
